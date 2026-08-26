@@ -1,0 +1,4 @@
+export type Device={slug:string;name:string;category:string;description:string;components:string[];reuse_guidance:string;repair_guidance:string;recycling_guidance:string;safety_notes:string;source_url?:string};
+export type Recommendation={pathway:string;rationale:string[];safety_notice?:string;next_action:string};
+const request=async<T>(path:string, init?:RequestInit):Promise<T>=>{const response=await fetch(path,{headers:{'Content-Type':'application/json',...(init?.headers||{})},...init});if(!response.ok)throw new Error(`Request failed (${response.status})`);return response.json()};
+export const api={devices:()=>request<Device[]>('/api/devices'),recommend:(data:object)=>request<Recommendation>('/api/recommend',{method:'POST',body:JSON.stringify(data)}),courses:()=>request('/api/courses'),models:()=>request('/api/models/3d'),event:(name:string,payload={})=>request('/api/analytics/events',{method:'POST',body:JSON.stringify({name,payload})})};
