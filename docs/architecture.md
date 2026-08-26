@@ -8,10 +8,10 @@ The current public build is a dependency-free static application:
 Browser
  ├── index.html  semantic content and accessible controls
  ├── app.css     responsive visual system
- └── app.js      local interactions, guest progress, local event queue
+ └── app.js      local interactions, live OpenStreetMap discovery, guest progress, local event queue
 ```
 
-This is intentionally appropriate for the repository's existing GitHub Pages deployment. It keeps the P0 experience available without pretending that an unprovisioned database or API exists.
+This is intentionally appropriate for the repository's existing GitHub Pages deployment. The location feature uses public Nominatim and Overpass endpoints at request time, then displays only source-linked OpenStreetMap category records. It does not create a ReduCycle facility database, nor infer item acceptance from a category tag.
 
 ## Planned service boundary
 
