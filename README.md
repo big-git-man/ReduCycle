@@ -4,13 +4,14 @@ ReduCycle is a free public portfolio project for responsible electronic-device d
 
 ## Current build
 
-This repository is a deliberately lightweight, dependency-free static web application, suitable for GitHub Pages or any static host. It includes:
+This repository is a dependency-free public web application, suitable for GitHub Pages or any static host. It includes:
 
 - A responsive public homepage and clear product navigation.
 - A safety-first recycle decision guide with reuse, pass-on, recycling and special-handling pathways.
-- A transparent location-search handoff: no facility is represented as verified until a sourced directory record exists.
+- A live, source-linked location search using OpenStreetMap Nominatim and Overpass records. Results are explicitly not treated as proof that a facility accepts a selected item.
 - Five learning-path starters with interactive quick checks and browser-local guest progress.
-- An accessible, conceptual 3D Technology Lab fallback that lets learners select laptop components and read the same content without visual interaction.
+- An accessible, interactive conceptual Technology Lab with component selection, exploded and isolate modes, text alternatives, and a component quiz. The generic model is original rather than a redistributed branded asset.
+- A sourced Global E-waste Monitor 2024 trend visualisation which labels the published 2030 estimate as a projection.
 - Privacy-conscious, browser-local event instrumentation with no identifiers or third-party analytics service.
 
 ## Run locally
@@ -27,9 +28,9 @@ Then open `http://localhost:8000`.
 
 The existing project is a static site, so this increment keeps the deployment surface small instead of introducing an unhosted API/database. `index.html` contains semantic page structure, `app.css` contains responsive styling, and `app.js` owns progressive client-side interactions.
 
-The location directory intentionally contains **no invented locations**. A production directory needs a source-backed data store with fields for facility type, accepted items, source URL, verification date, active state, and contact details. Likewise, the data-explorer section intentionally does not publish numerical claims until a documented dataset is included.
+The location search intentionally does **not** manufacture a ReduCycle directory or infer accepted items. It searches live OpenStreetMap categories and links every displayed result to its OpenStreetMap source record; users must confirm acceptance, hours and safety requirements directly with the service.
 
-The Technology Lab uses an accessible 2D conceptual fallback rather than a copied third-party 3D asset. Future GLB/glTF assets must include attribution, licence, modification permission, model version, component metadata, and a text alternative.
+The Technology Lab uses an accessible conceptual component model rather than a copied third-party GLB/glTF asset. Future external assets must include attribution, licence, modification permission, model version, component metadata, performance review and a text alternative.
 
 ## Deployment
 
