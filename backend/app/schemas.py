@@ -34,21 +34,3 @@ class LocationCreate(BaseModel):
     source_url: str
     last_verified: date | None = None
     active: bool = True
-
-class LocationUpdate(BaseModel):
-    name: str | None = None
-    category: str | None = None
-    address: str | None = None
-    city: str | None = None
-    country: str | None = None
-    latitude: float | None = Field(default=None, ge=-90, le=90)
-    longitude: float | None = Field(default=None, ge=-180, le=180)
-    accepted_items: list[str] | None = None
-    opening_hours: str | None = None
-    website: str | None = None
-    active: bool | None = None
-
-class VerificationCreate(BaseModel):
-    status: str = Field(pattern="^(verified|unverified|needs-review)$")
-    source_url: str = Field(min_length=8, max_length=500)
-    notes: str | None = Field(default=None, max_length=2000)

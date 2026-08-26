@@ -95,17 +95,6 @@ class Location(Base):
     source_url: Mapped[str] = mapped_column(String(500))
     last_verified: Mapped[date | None] = mapped_column(Date, nullable=True)
     active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
-    verifications: Mapped[list["LocationVerification"]] = relationship(back_populates="location", cascade="all, delete-orphan")
-
-class LocationVerification(Base):
-    __tablename__ = "location_verifications"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    location_id: Mapped[int] = mapped_column(ForeignKey("locations.id"), index=True)
-    status: Mapped[str] = mapped_column(String(30))
-    source_url: Mapped[str] = mapped_column(String(500))
-    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
-    verified_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), index=True)
-    location: Mapped[Location] = relationship(back_populates="verifications")
 
 class AnalyticsEvent(Base):
     __tablename__ = "analytics_events"
