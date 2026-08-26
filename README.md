@@ -1,60 +1,48 @@
-# ReduCycle  
-**Turning e-waste into education, one device at a time.**
+# ReduCycle
 
----
+ReduCycle is a free public portfolio project for responsible electronic-device decisions and beginner-friendly technology education. Its core idea is **understand it, reuse it, repair it, recycle it**.
 
-## 🌍 The Problem
-- 50 million tonnes of e-waste are generated every year.  
-- Less than 20 % is formally recycled.  
-- Millions of under-privileged students lack access to basic digital education.
+## Current build
 
----
+This repository is a deliberately lightweight, dependency-free static web application, suitable for GitHub Pages or any static host. It includes:
 
-## ⚡ The Idea
-ReduCycle is a **student-led, zero-profit** movement that:
+- A responsive public homepage and clear product navigation.
+- A safety-first recycle decision guide with reuse, pass-on, recycling and special-handling pathways.
+- A transparent location-search handoff: no facility is represented as verified until a sourced directory record exists.
+- Five learning-path starters with interactive quick checks and browser-local guest progress.
+- An accessible, conceptual 3D Technology Lab fallback that lets learners select laptop components and read the same content without visual interaction.
+- Privacy-conscious, browser-local event instrumentation with no identifiers or third-party analytics service.
 
-1. **Collects** discarded laptops, tablets and phones through school & community drives in Dubai.  
-2. **Refurbishes** them (data-wiped, repaired, upgraded) with help from local IT volunteers.  
-3. **Funds** free digital-literacy courses for under-privileged youth by selling restored devices or parts that can’t be reused.  
-4. **Teaches** essential skills (computer basics, productivity tools, internet safety) in peer-to-peer classes run by IB students.  
-5. **Certificates** every graduate with a ReduCycle Digital-Literacy Certificate.
+## Run locally
 
----
+Any static web server works. For example:
 
-## 🚀 Tech Stack
-Frontend  
-- Vanilla HTML / Tailwind CSS  
-- AOS (Animate-On-Scroll)  
-- Custom Web-GL “light-rays” hero component  
-- Feather icons  
+```bash
+python3 -m http.server 8000
+```
 
-Backend  
-- Google Apps Script → Form-to-Sheet (zero hosting cost)  
-- GitHub Pages → free, fast CDN  
+Then open `http://localhost:8000`.
 
-CI / Ops  
-- Push-to-main auto-deploys site  
-- Cloudflare DNS + HTTPS redirect
+## Architecture and deliberate limitations
 
----
+The existing project is a static site, so this increment keeps the deployment surface small instead of introducing an unhosted API/database. `index.html` contains semantic page structure, `app.css` contains responsive styling, and `app.js` owns progressive client-side interactions.
 
-## 🧑‍💻 Get Involved
-| Role | Link |
-|------|------|
-| **Donate devices** | [Form](https://tally.so/r/waVdVB) |
-| **Volunteer as student-tutor** | [Form](https://tally.so/r/3E9WgL) |
-| **Partner (NGO / school)** | [Form](https://tally.so/r/mVgJ2g) |
-| **Take free courses** | [Form](https://tally.so/r/mJ7LkX) |
+The location directory intentionally contains **no invented locations**. A production directory needs a source-backed data store with fields for facility type, accepted items, source URL, verification date, active state, and contact details. Likewise, the data-explorer section intentionally does not publish numerical claims until a documented dataset is included.
 
----
+The Technology Lab uses an accessible 2D conceptual fallback rather than a copied third-party 3D asset. Future GLB/glTF assets must include attribution, licence, modification permission, model version, component metadata, and a text alternative.
 
-## 🪪 Licence
-MIT – do whatever you want, just keep it **non-profit** and **student-first**.
+## Deployment
 
----
+Deploy the repository root as a static site. The included `CNAME`, `robots.txt`, and `sitemap.xml` retain the intended public hostname. Configure the `reducycle.net` DNS and hosting provider outside this repository; no deployment credentials are stored here.
 
-## 🥚 Easter Egg
-Paste the Konami-code (↑ ↑ ↓ ↓ ← → ← → B A Enter) while on the site and the light-rays will switch to **rainbow rave mode** for 30 s.  
-(If you’re on mobile, just tap the logo 10 times – same deal.)
+## Future work
 
-**We don’t recycle gadgets. We recycle futures.**
+1. Add a reviewed, source-backed recycling-location database and API.
+2. Add documented, licensed e-waste datasets and visualization pipelines.
+3. Add real course content, inclusive lesson testing, and an opt-in server-side progress model.
+4. Add licensed, compressed GLB models behind capability detection, with accessible 2D fallbacks.
+5. Document API, data, ML, deployment, and contribution policies under `docs/` as those systems are introduced.
+
+## Licence
+
+MIT.
