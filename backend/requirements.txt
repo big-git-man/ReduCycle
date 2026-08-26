@@ -1,0 +1,7 @@
+fastapi==0.128.0
+uvicorn[standard]==0.40.0
+sqlalchemy==2.0.45
+pydantic-settings==2.12.0
+python-multipart==0.0.21
+httpx==0.28.1
+psycopg[binary]==3.2.10

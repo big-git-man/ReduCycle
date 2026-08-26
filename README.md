@@ -2,6 +2,15 @@
 
 ReduCycle is a free public portfolio project for responsible electronic-device decisions and beginner-friendly technology education. Its core idea is **understand it, reuse it, repair it, recycle it**.
 
+## Architecture
+
+ReduCycle is now structured as a deployable service foundation:
+
+- `frontend/` is a Vite, React and TypeScript application. It calls the API for device knowledge and transparent recommendations, and uses React Three Fiber for the generic interactive Technology Lab.
+- `backend/` is a FastAPI application with SQLAlchemy models for devices, courses, lessons, quizzes, 3D model metadata, locations and privacy-minimised analytics events.
+- PostgreSQL is the production database configured through `docker-compose.yml`; SQLite is the zero-configuration local default.
+- `data/` contains a reproducible validation step that rejects unsourced or invalid e-waste observations.
+
 ## Current build
 
 This repository is a dependency-free public web application, suitable for GitHub Pages or any static host. It includes:
@@ -16,17 +25,26 @@ This repository is a dependency-free public web application, suitable for GitHub
 
 ## Run locally
 
-Any static web server works. For example:
+### Docker
 
 ```bash
-python3 -m http.server 8000
+docker compose up --build
 ```
 
-Then open `http://localhost:8000`.
+The API is then available at `http://localhost:8000/docs`; configure the frontend with `npm run dev` from `frontend/`.
+
+### Development
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r backend/requirements.txt pytest
+PYTHONPATH=backend .venv/bin/pytest backend/tests -q
+cd frontend && npm install && npm run dev
+```
 
 ## Architecture and deliberate limitations
 
-The existing project is a static site, so this increment keeps the deployment surface small instead of introducing an unhosted API/database. `index.html` contains semantic page structure, `app.css` contains responsive styling, and `app.js` owns progressive client-side interactions.
+The legacy root static site is retained for compatibility. The service implementation is documented in `docs/architecture.md` and exposes versioned API resources from FastAPI. API keys and admin authorization remain server-side environment configuration.
 
 The location search intentionally does **not** manufacture a ReduCycle directory or infer accepted items. It searches live OpenStreetMap categories and links every displayed result to its OpenStreetMap source record; users must confirm acceptance, hours and safety requirements directly with the service.
 
