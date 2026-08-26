@@ -13,7 +13,7 @@ ReduCycle is now structured as a deployable service foundation:
 
 ## Current build
 
-The legacy root static site remains available for GitHub Pages. The production application is the `frontend/` + `backend/` service and includes:
+This repository is a dependency-free public web application, suitable for GitHub Pages or any static host. It includes:
 
 - A responsive public homepage and clear product navigation.
 - A safety-first recycle decision guide with reuse, pass-on, recycling and special-handling pathways.
